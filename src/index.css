@@ -1,0 +1,49 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { 
+    --bg: #020617; 
+    --card: rgba(30, 41, 59, 0.6); 
+    --text: #f8fafc; 
+    --primary: #3b82f6; 
+    --accent: #10b981; 
+  }
+  [data-theme="light"] { 
+    --bg: #f1f5f9; 
+    --card: rgba(255, 255, 255, 0.8); 
+    --text: #0f172a; 
+    --primary: #2563eb; 
+    --accent: #059669; 
+  }
+  [data-theme="cyber"] { 
+    --bg: #050505; 
+    --card: rgba(20, 0, 40, 0.7); 
+    --text: #00ff41; 
+    --primary: #ff00ff; 
+    --accent: #00ffff; 
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.4s ease;
+  }
+  
+  .mask-linear-fade {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
